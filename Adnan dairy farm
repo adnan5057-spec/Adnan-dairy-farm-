@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adnan Dairy Farm | Pure Bakery Butter & Desi Ghee</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Playfair Display for premium dairy feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Tailwind Theme Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            DEFAULT: '#1B4332',
+                            light: '#2D6A4F',
+                            dark: '#081C15',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3C623',
+                            dark: '#B58900',
+                        },
+                        cream: {
+                            DEFAULT: '#FDFBF7',
+                            dark: '#F4EFE6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1B4332;
+        }
+        
+        /* Smooth pulse animation for WhatsApp floating button */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .wa-pulse {
+            animation: pulse-ring 2s infinite;
+        }
+
+        /* Hide number input arrows for cleaner UI */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-cream text-forest-dark font-sans antialiased selection:bg-gold-light selection:text-forest-dark">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-forest-dark text-cream text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+        <i class="fa-solid fa-location-dot text-gold-light mr-1.5"></i> Kamalabad, Rawalpindi 
+        <span class="mx-2 text-gold-light">|</span> 
+        1 kg se 1000 kg tak Bulk & Retail Dispatch 
+        <span class="hidden sm:inline mx-2 text-gold-light">|</span> 
+        <span class="hidden sm:inline text-gold-light">Sirf Khalis Butter & Desi Ghee (No Milk)</span>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-gold/20 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-forest flex items-center justify-center shadow-md group-hover:bg-forest-light transition">
+                        <i class="fa-solid fa-cow text-gold-light text-xl"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <h1 class="font-serif font-bold text-lg sm:text-xl text-forest tracking-tight">Adnan Dairy Farm</h1>
+                        <p class="text-[11px] font-medium text-gold-dark uppercase tracking-wider">Adnan Trader • Est. Rawalpindi</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-forest">
+                    <a href="#home" class="hover:text-gold-dark transition">Home</a>
+                    <a href="#products" class="hover:text-gold-dark transition">Products</a>
+                    <a href="#order-form" class="hover:text-gold-dark transition">Order Form</a>
+                    <a href="#why-us" class="hover:text-gold-dark transition">Why Choose Us</a>
+                    <button onclick="openHistoryDrawer()" class="flex items-center gap-1.5 hover:text-gold-dark transition">
+                        <i class="fa-solid fa-clock-rotate-left"></i> My Orders
+                        <span id="navHistoryCount" class="hidden bg-gold text-forest-dark text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                    </button>
+                </nav>
+
+                <!-- CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#order-form" class="relative inline-flex items-center gap-2 bg-forest hover:bg-forest-light text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl shadow transition">
+                        <i class="fa-solid fa-basket-shopping text-gold-light"></i>
+                        <span class="hidden sm:inline">Order Basket</span>
+                        <span id="cartBadge" class="bg-gold-light text-forest-dark text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </a>
+                    <a href="https://wa.me/923315057200?text=Assalam-o-Alaikum%20Adnan%20Dairy%20Farm%2C%20mujhe%20Butter%20ya%20Desi%20Ghee%20ka%20rate%20maloom%20karna%20hai." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow transition">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp
+                    </a>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-forest hover:bg-cream-dark">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-cream border-t border-gold/20 px-4 py-4 space-y-3 shadow-lg">
+            <a href="#home" class="block py-2 text-forest font-medium border-b border-cream-dark mobile-link">Home</a>
+            <a href="#products" class="block py-2 text-forest font-medium border-b border-cream-dark mobile-link">Products (Butter & Desi Ghee)</a>
+            <a href="#order-form" class="block py-2 text-forest font-medium border-b border-cream-dark mobile-link">Order Form</a>
+            <a href="#why-us" class="block py-2 text-forest font-medium border-b border-cream-dark mobile-link">Why Choose Us</a>
+            <button onclick="openHistoryDrawer(); toggleMobileMenu();" class="w-full text-left py-2 text-forest font-medium flex items-center justify-between">
+                <span><i class="fa-solid fa-clock-rotate-left mr-2"></i> My Recent Orders</span>
+                <span id="mobileHistoryCount" class="bg-gold text-forest-dark text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-forest-dark via-forest to-forest-light text-white">
+        <!-- Decorative Background Pattern -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#F3C623 1px, transparent 1px); background-size: 28px 28px;"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-gold-light/15 rounded-full blur-3xl"></div>
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-gold-light/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Hero Left Text -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-gold/40 rounded-full px-4 py-1.5 text-xs sm:text-sm text-gold-light font-medium">
+                        <i class="fa-solid fa-award"></i> Pure Bakery Butter & Desi Ghee | 1 kg se 1000 kg tak Bulk & Retail Orders
+                    </div>
+                    
+                    <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                        Khalis <span class="text-gold-light italic">Makkhan</span> aur <span class="text-gold-light italic">Desi Ghee</span> — Seedha Farm Se Aap Tak
+                    </h2>
+                    
+                    <p class="text-cream/90 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Commercial bakeries (Faisalabad Lyallpur Butter / Mehran style) aur ghar ke istemal ke liye 100% pure, taaza butter aur danedar desi ghee. Hum <strong>sirf Butter aur Desi Ghee</strong> supply karte hain — zero milawat, direct factory rates!
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gold-light hover:bg-gold text-forest-dark font-bold px-8 py-4 rounded-xl shadow-lg shadow-black/20 transition transform hover:-translate-y-0.5 text-base">
+                            <span>Abhi Order Karein</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <a href="https://wa.me/923315057200?text=Assalam-o-Alaikum%2C%20Adnan%20Dairy%20Farm%20se%20bulk%20order%20ki%20maloomat%20chahiye." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-7 py-4 rounded-xl transition text-base">
+                            <i class="fa-brands fa-whatsapp text-[#25D366] text-xl"></i>
+                            <span>Aaj Ka Rate Pochein</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Mini Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-gold-light">1000 kg</div>
+                            <div class="text-xs text-cream/75">Max Bulk Capacity</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-gold-light">100% Pure</div>
+                            <div class="text-xs text-cream/75">PFA Compliant</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-gold-light">Same Day</div>
+                            <div class="text-xs text-cream/75">Rwp / Isb Dispatch</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Visual Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md bg-white/10 backdrop-blur-md border border-gold/30 rounded-3xl p-4 sm:p-5 shadow-2xl">
+                        <div class="grid grid-cols-2 gap-3">
+                            <!-- Butter Card Preview -->
+                            <div class="bg-cream rounded-2xl overflow-hidden shadow-md">
+                                <div class="h-36 sm:h-44 overflow-hidden relative bg-amber-100">
+                                    <img src="https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=600&q=80" 
+                                         alt="Fresh Golden Butter Blocks" 
+                                         class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/F3C623/1B4332?text=Pure+Butter';">
+                                </div>
+                                <div class="p-3 text-center">
+                                    <p class="font-bold text-forest text-sm">Bakery Butter</p>
+                                    <p class="text-[11px] text-gray-500">1 kg – 1000 kg</p>
+                                </div>
+                            </div>
+                            <!-- Ghee Card Preview -->
+                            <div class="bg-cream rounded-2xl overflow-hidden shadow-md mt-4">
+                                <div class="h-36 sm:h-44 overflow-hidden relative bg-amber-200">
+                                    <img src="https://images.unsplash.com/photo-1631451095765-2c91616fc9e6?auto=format&fit=crop&w=600&q=80" 
+                                         alt="Pure Golden Desi Ghee" 
+                                         class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/D4AF37/1B4332?text=Desi+Ghee';">
+                                </div>
+                                <div class="p-3 text-center">
+                                    <p class="font-bold text-forest text-sm">Pure Desi Ghee</p>
+                                    <p class="text-[11px] text-gray-500">200g – 1000 kg</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 bg-forest-dark/80 rounded-xl p-3 flex items-center justify-between text-xs sm:text-sm">
+                            <span class="text-cream/90"><i class="fa-solid fa-truck-fast text-gold-light mr-2"></i>Kamalabad, Rawalpindi Dispatch</span>
+                            <span class="bg-gold-light/20 text-gold-light px-2.5 py-0.5 rounded-full font-semibold">Live</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Showcase & Interactive Ordering Section -->
+    <section id="products" class="py-16 sm:py-20 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                <span class="text-gold-dark font-semibold text-xs sm:text-sm uppercase tracking-widest">Hamari Products</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Apna Order Quantity Select Karein</h2>
+                <p class="text-gray-600 mt-3 text-sm sm:text-base">
+                    Neeche di gayi buttons se quick select karein ya apni marzi ka wazan (1 kg se 1000 kg tak) likh kar basket mein add karein.
+                </p>
+            </div>
+
+            <!-- Two Column Products Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+
+                <!-- PRODUCT 1: FRESH BUTTER (MAKKHAN) -->
+                <div class="bg-white rounded-3xl shadow-xl border border-gold/25 overflow-hidden flex flex-col justify-between transition hover:shadow-2xl">
+                    <div>
+                        <!-- Product Image Header -->
+                        <div class="relative h-64 sm:h-72 bg-amber-50 overflow-hidden group">
+                            <img src="https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=900&q=80" 
+                                 alt="Fresh Creamy Butter Blocks - Makkhan" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x500/FDE68A/1B4332?text=Fresh+Bakery+Butter+(Makkhan)';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                            
+                            <!-- Badges -->
+                            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                                <span class="bg-forest text-gold-light text-xs font-bold px-3 py-1.5 rounded-full shadow">
+                                    <i class="fa-solid fa-star mr-1"></i> Best Seller
+                                </span>
+                                <span class="bg-white/95 text-forest text-xs font-bold px-3 py-1.5 rounded-full shadow">
+                                    Lyallpur / Mehran Style
+                                </span>
+                            </div>
+
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold">Fresh Butter (Makkhan)</h3>
+                                <p class="text-cream/90 text-xs sm:text-sm mt-0.5">Commercial Bakery & Home Use • 1 kg se 1000 kg tak</p>
+                            </div>
+                        </div>
+
+                        <!-- Product Body -->
+                        <div class="p-6 sm:p-8 space-y-6">
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Taaza aur creamy bakery butter jo cakes, puffs, parathay aur commercial baking ke liye behtareen hai. Hygienic packing mein har size ke orders dastyab hain.
+                            </p>
+
+                            <!-- Quick Select Quantity Buttons -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-3">
+                                    Quick Select Wazan (Kilogram):
+                                </label>
+                                <div class="flex flex-wrap gap-2" id="butterQuickBtns">
+                                    <button type="button" onclick="setButterQty(1)" class="qty-chip-butter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">1 kg</button>
+                                    <button type="button" onclick="setButterQty(5)" class="qty-chip-butter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">5 kg</button>
+                                    <button type="button" onclick="setButterQty(10)" class="qty-chip-butter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">10 kg</button>
+                                    <button type="button" onclick="setButterQty(50)" class="qty-chip-butter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">50 kg</button>
+                                    <button type="button" onclick="setButterQty(100)" class="qty-chip-butter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">100 kg</button>
+                                    <button type="button" onclick="setButterQty(500)" class="qty-chip-butter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">500 kg</button>
+                                    <button type="button" onclick="setButterQty(1000)" class="qty-chip-butter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">1000 kg</button>
+                                </div>
+                            </div>
+
+                            <!-- Custom KG Input -->
+                            <div class="bg-cream-dark/60 p-4 rounded-2xl border border-gold/20">
+                                <label for="butterQtyInput" class="block text-xs font-semibold text-forest mb-2">
+                                    Ya Apni Marzi Ka Wazan Likhein (1 – 1000 kg):
+                                </label>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" onclick="stepButterQty(-1)" class="w-11 h-11 rounded-xl bg-white border border-gold/40 text-forest font-bold hover:bg-gold-light transition flex items-center justify-center shadow-sm">
+                                        <i class="fa-solid fa-minus"></i>
+                                    </button>
+                                    <div class="relative flex-1">
+                                        <input type="number" id="butterQtyInput" min="1" max="1000" value="1" 
+                                               class="w-full text-center font-bold text-lg text-forest bg-white border border-gold/40 rounded-xl py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-gold">
+                                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-400">KG</span>
+                                    </div>
+                                    <button type="button" onclick="stepButterQty(1)" class="w-11 h-11 rounded-xl bg-white border border-gold/40 text-forest font-bold hover:bg-gold-light transition flex items-center justify-center shadow-sm">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-gray-500 mt-2 text-center">
+                                    <i class="fa-solid fa-circle-info text-gold-dark mr-1"></i> Market rate daily update hota hai — Rate WhatsApp/Call par confirm hoga.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Action Footer -->
+                    <div class="p-6 pt-0">
+                        <button type="button" onclick="addButterToOrder()" class="w-full bg-forest hover:bg-forest-light text-white font-bold py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-base">
+                            <i class="fa-solid fa-cart-plus text-gold-light"></i>
+                            <span>Butter Order Mein Add Karein</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PRODUCT 2: PURE DESI GHEE -->
+                <div class="bg-white rounded-3xl shadow-xl border border-gold/25 overflow-hidden flex flex-col justify-between transition hover:shadow-2xl">
+                    <div>
+                        <!-- Product Image Header -->
+                        <div class="relative h-64 sm:h-72 bg-amber-100 overflow-hidden group">
+                            <img src="https://images.unsplash.com/photo-1631451095765-2c91616fc9e6?auto=format&fit=crop&w=900&q=80" 
+                                 alt="Pure Golden Desi Ghee in Jar" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x500/D4AF37/1B4332?text=100%25+Pure+Desi+Ghee';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                            
+                            <!-- Badges -->
+                            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                                <span class="bg-gold-light text-forest-dark text-xs font-bold px-3 py-1.5 rounded-full shadow">
+                                    <i class="fa-solid fa-crown mr-1"></i> 100% Khalis
+                                </span>
+                                <span class="bg-white/95 text-forest text-xs font-bold px-3 py-1.5 rounded-full shadow">
+                                    Danedar Khushboo
+                                </span>
+                            </div>
+
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold">Pure Desi Ghee</h3>
+                                <p class="text-cream/90 text-xs sm:text-sm mt-0.5">Retail Jars (200g – 1kg) & Bulk (up to 1000 kg)</p>
+                            </div>
+                        </div>
+
+                        <!-- Product Body -->
+                        <div class="p-6 sm:p-8 space-y-6">
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Asli danedar desi ghee, khalis makkhan se tayar shuda. Ghar ke liye chhoti jar packing ya halwai/commercial use ke liye bulk drums dono dastyab hain.
+                            </p>
+
+                            <!-- Quick Select Buttons (Retail Grams + Bulk KG) -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-3">
+                                    Quick Select Packing / Wazan:
+                                </label>
+                                <div class="flex flex-wrap gap-2" id="gheeQuickBtns">
+                                    <button type="button" onclick="setGheeQty(0.2)" class="qty-chip-ghee px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">200g Jar</button>
+                                    <button type="button" onclick="setGheeQty(0.5)" class="qty-chip-ghee px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">500g Jar</button>
+                                    <button type="button" onclick="setGheeQty(1)" class="qty-chip-ghee px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">1 kg</button>
+                                    <button type="button" onclick="setGheeQty(5)" class="qty-chip-ghee px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">5 kg</button>
+                                    <button type="button" onclick="setGheeQty(10)" class="qty-chip-ghee px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">10 kg</button>
+                                    <button type="button" onclick="setGheeQty(50)" class="qty-chip-ghee px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">50 kg</button>
+                                    <button type="button" onclick="setGheeQty(100)" class="qty-chip-ghee px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">100 kg</button>
+                                    <button type="button" onclick="setGheeQty(500)" class="qty-chip-ghee px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">500 kg</button>
+                                    <button type="button" onclick="setGheeQty(1000)" class="qty-chip-ghee px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-gold/40 bg-cream hover:bg-gold-light hover:text-forest-dark transition">1000 kg</button>
+                                </div>
+                            </div>
+
+                            <!-- Custom KG Input -->
+                            <div class="bg-cream-dark/60 p-4 rounded-2xl border border-gold/20">
+                                <label for="gheeQtyInput" class="block text-xs font-semibold text-forest mb-2">
+                                    Ya Apni Marzi Ka Wazan Likhein (0.2 – 1000 kg):
+                                </label>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" onclick="stepGheeQty(-1)" class="w-11 h-11 rounded-xl bg-white border border-gold/40 text-forest font-bold hover:bg-gold-light transition flex items-center justify-center shadow-sm">
+                                        <i class="fa-solid fa-minus"></i>
+                                    </button>
+                                    <div class="relative flex-1">
+                                        <input type="number" id="gheeQtyInput" min="0.2" max="1000" step="0.1" value="1" 
+                                               class="w-full text-center font-bold text-lg text-forest bg-white border border-gold/40 rounded-xl py-2.5 px-4 focus:outline-none focus:ring-2 focus:ring-gold">
+                                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-400">KG</span>
+                                    </div>
+                                    <button type="button" onclick="stepGheeQty(1)" class="w-11 h-11 rounded-xl bg-white border border-gold/40 text-forest font-bold hover:bg-gold-light transition flex items-center justify-center shadow-sm">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-gray-500 mt-2 text-center">
+                                    <i class="fa-solid fa-circle-info text-gold-dark mr-1"></i> Market rate daily update hota hai — Rate WhatsApp/Call par confirm hoga.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Action Footer -->
+                    <div class="p-6 pt-0">
+                        <button type="button" onclick="addGheeToOrder()" class="w-full bg-gold-light hover:bg-gold text-forest-dark font-bold py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-base">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>Desi Ghee Order Mein Add Karein</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Order Cart & Customer Checkout Form Section -->
+    <section id="order-form" class="py-16 sm:py-20 bg-cream-dark/70 border-y border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-gold-dark font-semibold text-xs sm:text-sm uppercase tracking-widest">Checkout</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Order Summary & Customer Details</h2>
+                <p class="text-gray-600 mt-2 text-sm sm:text-base">
+                    Apna order check karein aur neeche form fill kar ke confirm karein.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left Column: Live Order Basket / Summary -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white rounded-3xl shadow-lg border border-gold/25 p-6 sm:p-8">
+                        <div class="flex items-center justify-between border-b border-cream-dark pb-4 mb-5">
+                            <h3 class="font-serif text-xl font-bold text-forest flex items-center gap-2">
+                                <i class="fa-solid fa-basket-shopping text-gold-dark"></i> Aapka Order Basket
+                            </h3>
+                            <button type="button" onclick="clearCart()" class="text-xs font-semibold text-red-500 hover:text-red-700 transition">
+                                Clear All
+                            </button>
+                        </div>
+
+                        <!-- Dynamic Cart Items List -->
+                        <div id="cartItemsContainer" class="space-y-4">
+                            <!-- Filled via JS -->
+                        </div>
+
+                        <!-- Optional Price Estimate Toggle -->
+                        <div class="mt-6 pt-5 border-t border-cream-dark">
+                            <div class="flex items-center justify-between mb-3">
+                                <label class="flex items-center gap-2 cursor-pointer text-sm font-medium text-forest">
+                                    <input type="checkbox" id="toggleEstimate" onchange="renderCart()" class="w-4 h-4 accent-forest rounded">
+                                    <span>Estimated Price Calculator (Optional)</span>
+                                </label>
+                            </div>
+                            <div id="estimateInputs" class="hidden bg-cream p-3.5 rounded-xl border border-gold/20 space-y-3 text-xs">
+                                <p class="text-gray-600">Market rate daily change hota hai. Agar aap rough andaza lagana chahte hain to apna rate likhein:</p>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-forest font-semibold mb-1">Butter (Rs/kg)</label>
+                                        <input type="number" id="estButterRate" value="1800" oninput="renderCart()" class="w-full px-3 py-1.5 rounded-lg border border-gold/40 bg-white focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-forest font-semibold mb-1">Desi Ghee (Rs/kg)</label>
+                                        <input type="number" id="estGheeRate" value="2800" oninput="renderCart()" class="w-full px-3 py-1.5 rounded-lg border border-gold/40 bg-white focus:outline-none">
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center pt-2 border-t border-gold/20 font-bold text-forest text-sm">
+                                    <span>Andazan Total:</span>
+                                    <span id="estTotalDisplay">Rs. 0</span>
+                                </div>
+                            </div>
+
+                            <!-- Default Rate Notice -->
+                            <div id="rateConfirmNotice" class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 flex gap-2.5">
+                                <i class="fa-solid fa-tag text-gold-dark text-base mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold">Rate Confirmation on WhatsApp / Call</p>
+                                    <p class="mt-0.5 text-amber-800/90">Daily dairy market fluctuations ki wajah se final aur behtareen wholesale rate order confirm hone par diya jayega.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Info Note -->
+                        <div class="mt-5 flex items-start gap-2.5 text-xs text-gray-600 bg-cream rounded-xl p-3.5">
+                            <i class="fa-solid fa-truck text-forest text-base mt-0.5"></i>
+                            <div>
+                                <span class="font-bold text-forest">Fast Dispatch:</span> Rawalpindi / Islamabad mein same-day delivery, aur baqi shehron (nationwide) ke liye bulk cargo dispatch.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Customer Details Form -->
+                <div class="lg:col-span-7">
+                    <form id="checkoutForm" onsubmit="handleOrderSubmit(event)" class="bg-white rounded-3xl shadow-lg border border-gold/25 p-6 sm:p-8 space-y-5">
+                        <div class="border-b border-cream-dark pb-4 mb-2">
+                            <h3 class="font-serif text-xl font-bold text-forest flex items-center gap-2">
+                                <i class="fa-solid fa-user-pen text-gold-dark"></i> Apni Details Darj Karein
+                            </h3>
+                            <p class="text-xs text-gray-500 mt-1">Order confirmation aur delivery ke liye sahi phone number likhein.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Pura Naam (Full Name) *</label>
+                                <input type="text" id="custName" required placeholder="Maslan: Muhammad Ali" 
+                                       class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-cream focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">WhatsApp / Phone Number *</label>
+                                <input type="tel" id="custPhone" required placeholder="03XX-XXXXXXX" 
+                                       class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-cream focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">City / Area *</label>
+                                <input type="text" id="custCity" required placeholder="Rawalpindi / Islamabad / Lahore" 
+                                       class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-cream focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Delivery Type *</label>
+                                <select id="custType" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-cream focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold text-sm font-medium text-forest">
+                                    <option value="Home / Retail">Home / Retail Use</option>
+                                    <option value="Bakery / Commercial Bulk">Bakery / Commercial Bulk</option>
+                                    <option value="Restaurant / Halwai">Restaurant / Halwai</option>
+                                    <option value="Distributor / Wholesale">Distributor / Wholesale</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Mukammal Pata (Full Address) *</label>
+                            <textarea id="custAddress" rows="2" required placeholder="Ghar/Dukan ka number, gali, muhalla, ya mashhoor nishani..." 
+                                      class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-cream focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold text-sm"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Mazeed Hidayat / Notes (Optional)</label>
+                            <textarea id="custNotes" rows="2" placeholder="Delivery ka waqt, packing preference (jars/blocks/drums), ya koi khaas baat..." 
+                                      class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-cream focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold text-sm"></textarea>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" class="w-full bg-forest hover:bg-forest-light text-white font-bold py-4 rounded-2xl shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 text-base">
+                                <i class="fa-solid fa-circle-check text-gold-light text-lg"></i>
+                                <span>Order Confirm Karein</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us" class="py-16 sm:py-20 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-gold-dark font-semibold text-xs sm:text-sm uppercase tracking-widest">Hamara Waada</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Why Choose Adnan Dairy Farm?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-3xl p-6 border border-gold/20 shadow-sm hover:shadow-md transition text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-forest/10 text-forest flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-bold text-forest text-lg mb-2">100% Pure & PFA Compliant</h3>
+                    <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                        Koi chemical ya milawat nahi. Punjab Food Authority (PFA) ke mayar ke mutabiq safai se tayar shuda.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-3xl p-6 border border-gold/20 shadow-sm hover:shadow-md transition text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-gold/20 text-gold-dark flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-industry"></i>
+                    </div>
+                    <h3 class="font-bold text-forest text-lg mb-2">Direct Factory Supply</h3>
+                    <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                        1 kg se le kar 1000 kg tak bulk capacity. Beech mein koi middleman nahi, seedha factory se supply.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-3xl p-6 border border-gold/20 shadow-sm hover:shadow-md transition text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-forest/10 text-forest flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-bread-slice"></i>
+                    </div>
+                    <h3 class="font-bold text-forest text-lg mb-2">Trusted by Bakeries</h3>
+                    <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                        Rawalpindi aur Islamabad ki barri commercial bakeries aur halwai humare butter par bharosa karte hain.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-white rounded-3xl p-6 border border-gold/20 shadow-sm hover:shadow-md transition text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-gold/20 text-gold-dark flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="font-bold text-forest text-lg mb-2">Fast Delivery from Kamalabad</h3>
+                    <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                        Kamalabad, Rawalpindi se bar-waqt dispatch taake aapko hamesha taaza aur cold-chain maintained maal mile.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-forest-dark text-cream/90 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-forest-light flex items-center justify-center">
+                            <i class="fa-solid fa-cow text-gold-light text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-white">Adnan Dairy Farm</h3>
+                            <p class="text-xs text-gold-light">Adnan Trader</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-cream/75 leading-relaxed">
+                        Pure Bakery Butter (Makkhan) aur Khalis Desi Ghee ke trusted wholesale aur retail supplier. 1 kg se 1000 kg tak har size ka order dastyab.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white uppercase tracking-wider text-xs mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/75">
+                        <li><a href="#home" class="hover:text-gold-light transition">Home</a></li>
+                        <li><a href="#products" class="hover:text-gold-light transition">Butter & Desi Ghee Products</a></li>
+                        <li><a href="#order-form" class="hover:text-gold-light transition">Online Order Form</a></li>
+                        <li><button onclick="openHistoryDrawer()" class="hover:text-gold-light transition">My Recent Orders</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white uppercase tracking-wider text-xs mb-4">Contact & Location</h4>
+                    <ul class="space-y-3 text-sm text-cream/80">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-gold-light mt-1"></i>
+                            <span>Kamalabad, Rawalpindi, Punjab, Pakistan</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-[#25D366] text-lg"></i>
+                            <a href="https://wa.me/923315057200" target="_blank" class="hover:text-gold-light transition">+92 331 5057200 (0331-5057200)</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-clock text-gold-light"></i>
+                            <span>Daily Dispatch: 8:00 AM – 10:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-cream/60">
+                © 2026 Adnan Dairy Farm (Adnan Trader) – Kamalabad, Rawalpindi. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923315057200?text=Assalam-o-Alaikum%20Adnan%20Dairy%20Farm%2C%20mujhe%20Butter%20ya%20Desi%20Ghee%20order%20karna%20hai." target="_blank" rel="noopener noreferrer" 
+       aria-label="Chat on WhatsApp"
+       class="fixed bottom-5 right-5 z-40 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl wa-pulse hover:scale-110 transition">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-forest-dark text-white px-5 py-3 rounded-2xl shadow-2xl border border-gold/40 text-sm font-medium flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <i class="fa-solid fa-circle-check text-gold-light"></i>
+        <span id="toastMsg">Added to order!</span>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border border-gold/30 animate-[fadeIn_0.2s_ease-out]">
+            <div class="bg-forest text-white p-6 text-center relative">
+                <button onclick="closeConfirmModal()" class="absolute top-4 right-4 text-white/70 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="w-16 h-16 bg-gold-light text-forest-dark rounded-full flex items-center justify-center text-3xl mx-auto mb-3 shadow-lg">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold">Order Save Ho Gaya!</h3>
+                <p class="text-xs text-cream/80 mt-1">Order ID: <span id="modalOrderId" class="font-mono font-bold text-gold-light">#ADF-0000</span></p>
+            </div>
+
+            <div class="p-6 space-y-4 max-h-[65vh] overflow-y-auto">
+                <div id="modalReceiptBody" class="bg-cream rounded-2xl p-4 border border-gold/20 text-sm space-y-2 text-forest-dark">
+                    <!-- Dynamic Receipt Filled via JS -->
+                </div>
+
+                <p class="text-xs text-center text-gray-500">
+                    Neeche diye gaye button par click kar ke apna order seedha WhatsApp par bhej dein taake aapko foran rate aur dispatch time mil jaye.
+                </p>
+
+                <div class="space-y-2.5 pt-1">
+                    <a id="modalWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" 
+                       class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 text-base transition">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Send Order on WhatsApp</span>
+                    </a>
+                    <button onclick="closeConfirmModal()" class="w-full bg-cream-dark hover:bg-gray-200 text-forest font-semibold py-3 rounded-2xl text-sm transition">
+                        Close & Continue Browsing
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order History Drawer (Local Storage) -->
+    <div id="historyDrawerOverlay" onclick="closeHistoryDrawer()" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm transition"></div>
+    <div id="historyDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="bg-forest text-white p-5 flex items-center justify-between">
+            <h3 class="font-serif text-xl font-bold flex items-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left text-gold-light"></i> My Recent Orders
+            </h3>
+            <button onclick="closeHistoryDrawer()" class="text-white/80 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div id="historyList" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Populated via JS -->
+        </div>
+        <div class="p-4 border-t border-gold/20 bg-white">
+            <button onclick="clearHistory()" class="w-full py-2.5 text-xs font-semibold text-red-600 hover:bg-red-50 rounded-xl transition">
+                Clear Order History
+            </button>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // Actual WhatsApp number (with country code 92, no + or spaces)
+        const BUSINESS_WHATSAPP = "923315057200";
+
+        // App State: Cart stored in memory & localStorage
+        let cart = {
+            butter: 0, // kg
+            ghee: 0    // kg
+        };
+
+        // Load saved cart/history on page load
+        window.onload = function() {
+            renderCart();
+            updateHistoryBadges();
+        };
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 2800);
+        }
+
+        // Format kg nicely (e.g., 0.2 -> "200g", 0.5 -> "500g", 1 -> "1 kg", 50 -> "50 kg")
+        function formatWeight(kg) {
+            if (kg < 1) {
+                return `${Math.round(kg * 1000)}g`;
+            }
+            return `${kg % 1 === 0 ? kg : kg.toFixed(1)} kg`;
+        }
+
+        // --- BUTTER QUANTITY CONTROLS ---
+        function setButterQty(val) {
+            document.getElementById('butterQtyInput').value = val;
+            highlightActiveChip('.qty-chip-butter', val + ' kg');
+        }
+        function stepButterQty(delta) {
+            const input = document.getElementById('butterQtyInput');
+            let val = parseFloat(input.value) || 1;
+            val = Math.max(1, Math.min(1000, val + delta));
+            input.value = val;
+        }
+        function addButterToOrder() {
+            const input = document.getElementById('butterQtyInput');
+            let qty = parseFloat(input.value);
+            if (isNaN(qty) || qty < 1 || qty > 1000) {
+                showToast("Meherbani kar ke 1 se 1000 kg ke darmiyan wazan likhein.");
+                return;
+            }
+            cart.butter = qty;
+            renderCart();
+            showToast(`Fresh Butter (${formatWeight(qty)}) order basket mein add ho gaya!`);
+            document.getElementById('order-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // --- DESI GHEE QUANTITY CONTROLS ---
+        function setGheeQty(val) {
+            document.getElementById('gheeQtyInput').value = val;
+            let label = val < 1 ? (val * 1000) + 'g Jar' : val + ' kg';
+            highlightActiveChip('.qty-chip-ghee', label);
+        }
+        function stepGheeQty(delta) {
+            const input = document.getElementById('gheeQtyInput');
+            let val = parseFloat(input.value) || 1;
+            val = Math.max(0.2, Math.min(1000, Math.round((val + delta) * 10) / 10));
+            input.value = val;
+        }
+        function addGheeToOrder() {
+            const input = document.getElementById('gheeQtyInput');
+            let qty = parseFloat(input.value);
+            if (isNaN(qty) || qty < 0.2 || qty > 1000) {
+                showToast("Meherbani kar ke 0.2 kg (200g) se 1000 kg ke darmiyan wazan likhein.");
+                return;
+            }
+            cart.ghee = qty;
+            renderCart();
+            showToast(`Pure Desi Ghee (${formatWeight(qty)}) order basket mein add ho gaya!`);
+            document.getElementById('order-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Highlight active quick-select button
+        function highlightActiveChip(selector, matchText) {
+            document.querySelectorAll(selector).forEach(btn => {
+                if (btn.innerText.trim() === matchText) {
+                    btn.classList.add('bg-forest', 'text-white', 'border-forest');
+                    btn.classList.remove('bg-cream', 'text-forest-dark');
+                } else {
+                    btn.classList.remove('bg-forest', 'text-white', 'border-forest');
+                    btn.classList.add('bg-cream');
+                }
+            });
+        }
+
+        // Remove single item from cart
+        function removeItem(type) {
+            cart[type] = 0;
+            renderCart();
+            showToast("Item basket se hata diya gaya.");
+        }
+
+        function clearCart() {
+            cart.butter = 0;
+            cart.ghee = 0;
+            renderCart();
+        }
+
+        // Render Live Order Cart
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const badge = document.getElementById('cartBadge');
+            const estToggle = document.getElementById('toggleEstimate').checked;
+            const estInputs = document.getElementById('estimateInputs');
+            const rateNotice = document.getElementById('rateConfirmNotice');
+
+            let count = 0;
+            if (cart.butter > 0) count++;
+            if (cart.ghee > 0) count++;
+            badge.innerText = count;
+
+            if (count === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 px-4 bg-cream rounded-2xl border border-dashed border-gold/40">
+                        <i class="fa-solid fa-basket-shopping text-3xl text-gold/60 mb-2"></i>
+                        <p class="text-sm font-semibold text-forest">Aapka basket abhi khali hai</p>
+                        <p class="text-xs text-gray-500 mt-1">Upar products section se Butter ya Desi Ghee select karein.</p>
+                    </div>
+                `;
+            } else {
+                let html = '';
+                if (cart.butter > 0) {
+                    html += `
+                        <div class="flex items-center justify-between bg-cream p-3.5 rounded-2xl border border-gold/25">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-amber-100 flex items-center justify-center text-amber-700 font-bold">
+                                    <i class="fa-solid fa-cube"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-forest text-sm">Fresh Butter (Makkhan)</p>
+                                    <p class="text-xs text-gold-dark font-semibold">Quantity: ${formatWeight(cart.butter)}</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="removeItem('butter')" class="text-gray-400 hover:text-red-500 p-2">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    `;
+                }
+                if (cart.ghee > 0) {
+                    html += `
+                        <div class="flex items-center justify-between bg-cream p-3.5 rounded-2xl border border-gold/25">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-amber-200 flex items-center justify-center text-amber-800 font-bold">
+                                    <i class="fa-solid fa-jar"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-forest text-sm">Pure Desi Ghee</p>
+                                    <p class="text-xs text-gold-dark font-semibold">Quantity: ${formatWeight(cart.ghee)}</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="removeItem('ghee')" class="text-gray-400 hover:text-red-500 p-2">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    `;
+                }
+                container.innerHTML = html;
+            }
+
+            // Toggle Optional Estimator
+            if (estToggle) {
+                estInputs.classList.remove('hidden');
+                rateNotice.classList.add('hidden');
+                const bRate = parseFloat(document.getElementById('estButterRate').value) || 0;
+                const gRate = parseFloat(document.getElementById('estGheeRate').value) || 0;
+                const total = Math.round((cart.butter * bRate) + (cart.ghee * gRate));
+                document.getElementById('estTotalDisplay').innerText = `Rs. ${total.toLocaleString()}`;
+            } else {
+                estInputs.classList.add('hidden');
+                rateNotice.classList.remove('hidden');
+            }
+        }
+
+        // Handle Order Form Submission
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+
+            if (cart.butter === 0 && cart.ghee === 0) {
+                showToast("Meherbani kar ke pehle Butter ya Desi Ghee basket mein add karein!");
+                document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            const orderId = 'ADF-' + Math.floor(1000 + Math.random() * 9000);
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+            const order = {
+                id: orderId,
+                date: dateStr,
+                name: document.getElementById('custName').value.trim(),
+                phone: document.getElementById('custPhone').value.trim(),
+                city: document.getElementById('custCity').value.trim(),
+                type: document.getElementById('custType').value,
+                address: document.getElementById('custAddress').value.trim(),
+                notes: document.getElementById('custNotes').value.trim(),
+                butter: cart.butter,
+                ghee: cart.ghee
+            };
+
+            // Save to Local Storage
+            saveOrderToHistory(order);
+
+            // Build Receipt Modal UI
+            document.getElementById('modalOrderId').innerText = `#${order.id}`;
+            let itemsHtml = '';
+            let waItemsText = '';
+            if (order.butter > 0) {
+                itemsHtml += `<div class="flex justify-between"><span>Fresh Butter (Makkhan):</span><strong>${formatWeight(order.butter)}</strong></div>`;
+                waItemsText += `• Fresh Butter (Makkhan): *${formatWeight(order.butter)}*\n`;
+            }
+            if (order.ghee > 0) {
+                itemsHtml += `<div class="flex justify-between"><span>Pure Desi Ghee:</span><strong>${formatWeight(order.ghee)}</strong></div>`;
+                waItemsText += `• Pure Desi Ghee: *${formatWeight(order.ghee)}*\n`;
+            }
+
+            document.getElementById('modalReceiptBody').innerHTML = `
+                <div class="border-b border-gold/20 pb-2 mb-2 font-bold text-forest flex justify-between">
+                    <span>Order Summary</span>
+                    <span class="text-xs font-normal text-gray-500">${order.date}</span>
+                </div>
+                ${itemsHtml}
+                <div class="border-t border-gold/20 pt-2 mt-2 space-y-1 text-xs">
+                    <div><strong>Naam:</strong> ${order.name}</div>
+                    <div><strong>Phone:</strong> ${order.phone}</div>
+                    <div><strong>Type:</strong> ${order.type}</div>
+                    <div><strong>City:</strong> ${order.city}</div>
+                    <div><strong>Address:</strong> ${order.address}</div>
+                    ${order.notes ? `<div><strong>Notes:</strong> ${order.notes}</div>` : ''}
+                </div>
+                <div class="mt-2 text-xs text-gold-dark font-semibold">
+                    *Rate WhatsApp/Call par confirm kiya jayega.
+                </div>
+            `;
+
+            // Build WhatsApp Pre-filled Message
+            const waMessage = 
+`*Assalam-o-Alaikum Adnan Dairy Farm!*
+Mera naya order confirm karein:
+
+*Order ID:* #${order.id}
+*Products:*
+${waItemsText}
+*Customer Details:*
+Naam: ${order.name}
+Phone: ${order.phone}
+Type: ${order.type}
+City: ${order.city}
+Address: ${order.address}
+${order.notes ? `Notes: ${order.notes}` : ''}
+
+Meherbani kar ke aaj ka rate aur delivery time bata dein. Shukriya!`;
+
+            const waUrl = `https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(waMessage)}`;
+            document.getElementById('modalWhatsAppBtn').href = waUrl;
+
+            // Show Modal
+            document.getElementById('confirmModal').classList.remove('hidden');
+
+            // Reset Form & Cart
+            document.getElementById('checkoutForm').reset();
+            clearCart();
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        // --- LOCAL STORAGE ORDER HISTORY ---
+        function getOrders() {
+            try {
+                return JSON.parse(localStorage.getItem('adf_orders') || '[]');
+            } catch {
+                return [];
+            }
+        }
+
+        function saveOrderToHistory(order) {
+            const orders = getOrders();
+            orders.unshift(order);
+            localStorage.setItem('adf_orders', JSON.stringify(orders.slice(0, 20)));
+            updateHistoryBadges();
+        }
+
+        function updateHistoryBadges() {
+            const count = getOrders().length;
+            const navBadge = document.getElementById('navHistoryCount');
+            const mobBadge = document.getElementById('mobileHistoryCount');
+            if (count > 0) {
+                navBadge.innerText = count;
+                navBadge.classList.remove('hidden');
+            } else {
+                navBadge.classList.add('hidden');
+            }
+            mobBadge.innerText = count;
+        }
+
+        function openHistoryDrawer() {
+            renderHistoryList();
+            document.getElementById('historyDrawerOverlay').classList.remove('hidden');
+            document.getElementById('historyDrawer').classList.remove('translate-x-full');
+        }
+
+        function closeHistoryDrawer() {
+            document.getElementById('historyDrawerOverlay').classList.add('hidden');
+            document.getElementById('historyDrawer').classList.add('translate-x-full');
+        }
+
+        function renderHistoryList() {
+            const list = document.getElementById('historyList');
+            const orders = getOrders();
+            if (orders.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-12 text-gray-500">
+                        <i class="fa-solid fa-box-open text-4xl text-gold/50 mb-3"></i>
+                        <p class="text-sm font-medium">Abhi tak koi order save nahi hai.</p>
+                    </div>
+                `;
+                return;
+            }
+            list.innerHTML = orders.map(o => `
+                <div class="bg-white rounded-2xl p-4 border border-gold/25 shadow-sm space-y-2 text-xs">
+                    <div class="flex justify-between items-center border-b border-cream-dark pb-2">
+                        <span class="font-mono font-bold text-forest">#${o.id}</span>
+                        <span class="text-gray-400">${o.date}</span>
+                    </div>
+                    <div class="font-semibold text-forest-dark space-y-1">
+                        ${o.butter > 0 ? `<div>• Fresh Butter: ${formatWeight(o.butter)}</div>` : ''}
+                        ${o.ghee > 0 ? `<div>• Pure Desi Ghee: ${formatWeight(o.ghee)}</div>` : ''}
+                    </div>
+                    <div class="text-gray-500 pt-1">
+                        ${o.name} • ${o.city} (${o.type})
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function clearHistory() {
+            localStorage.removeItem('adf_orders');
+            updateHistoryBadges();
+            renderHistoryList();
+            showToast("Order history clear kar di gayi.");
+        }
+    </script>
+</body>
+</html>
